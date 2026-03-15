@@ -355,6 +355,8 @@ class Playlist : public QAbstractListModel {
 
   bool SaveColumnValue(const QModelIndex &idx, const Column column, const QVariant &value);
 
+  void Shuffle(const PlaylistSequence::ShuffleMode shuffle_mode = PlaylistSequence::ShuffleMode::All);
+
   void SavePending();
 
   void CancelFileTasks();
@@ -372,7 +374,6 @@ class Playlist : public QAbstractListModel {
   void Clear();
   void RemoveDuplicateSongs();
   void RemoveUnavailableSongs();
-  void Shuffle();
 
   void ShuffleModeChanged(const PlaylistSequence::ShuffleMode shuffle_mode);
 
@@ -464,6 +465,8 @@ class Playlist : public QAbstractListModel {
 
   QList<int> ItemRows(const PlaylistItem *item) const;
   void InvalidateItemRows();
+
+  int ReshuffleIndices(QList<int>& virtual_items, const PlaylistSequence::ShuffleMode shuffle_mode, const int base_reference, const bool album_keep_track_order);
 
   void RemoveItemsNotInQueue();
 
