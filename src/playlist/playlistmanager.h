@@ -79,9 +79,11 @@ class PlaylistManager : public PlaylistManagerInterface {
   Playlist *current() const override { return playlist(current_id()); }
   Playlist *active() const override { return playlist(active_id()); }
   int grouped_before_queue() const { return grouped_before_queue_; }
+  bool remove_duplicates() const { return remove_duplicates_; }
 
   // Update the grouped before queue value : we have to do more than just update the attribute
-  void update_setting(const int grouped_before_queue);
+  // And update the remove duplicates flag in the same time
+  void update_setting(const int grouped_before_queue, const bool remove_duplicates);
 
   QList<Playlist*> GetAllPlaylists() const override;
   void RemoveDeletedSongs() override;
@@ -218,6 +220,7 @@ class PlaylistManager : public PlaylistManagerInterface {
   int current_;
   int active_;
   int grouped_before_queue_;
+  bool remove_duplicates_;
 
   bool auto_sort_;
 
