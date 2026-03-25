@@ -25,11 +25,12 @@
 PlaylistUndoCommandMoveItems::PlaylistUndoCommandMoveItems(Playlist *playlist, const QList<int> &source_rows, const int pos)
     : PlaylistUndoCommandBase(playlist),
       source_rows_(source_rows),
-      pos_(pos),
+      pos_(playlist->get_real_pos(pos, source_rows[0])),
       clear_sort_state_(playlist->is_sorted()),
       old_column_(playlist->sort_column()),
       old_sort_order_(playlist->sort_order()) {
 
+  playlist->update_list_to_move(source_rows_);
   setText(QObject::tr("move %n songs", "", static_cast<int>(source_rows.count())));
 
 }
