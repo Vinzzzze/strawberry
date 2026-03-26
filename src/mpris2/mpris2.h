@@ -110,6 +110,7 @@ class Mpris2 : public QObject {
   Q_PROPERTY(QString LoopStatus READ LoopStatus WRITE SetLoopStatus)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(double Rate READ Rate WRITE SetRate)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(bool Shuffle READ Shuffle WRITE SetShuffle)  // clazy:exclude=qproperty-without-notify
+  Q_PROPERTY(QString ShuffleValue READ ShuffleValue WRITE SetShuffleValue)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(QVariantMap Metadata READ Metadata)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(double Volume READ Volume WRITE SetVolume)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(qint64 Position READ Position)  // clazy:exclude=qproperty-without-notify
@@ -123,6 +124,7 @@ class Mpris2 : public QObject {
   Q_PROPERTY(bool CanControl READ CanControl CONSTANT)
 
   Q_PROPERTY(Track_Ids Tracks READ Tracks)  // clazy:exclude=qproperty-without-notify
+  Q_PROPERTY(Track_Ids LastPlayedTracks READ LastPlayedTracks)  // clazy:exclude=qproperty-without-notify
   Q_PROPERTY(bool CanEditTracks READ CanEditTracks)  // clazy:exclude=qproperty-without-notify
 
   Q_PROPERTY(quint32 PlaylistCount READ PlaylistCount)  // clazy:exclude=qproperty-without-notify
@@ -153,6 +155,8 @@ class Mpris2 : public QObject {
   void SetRate(double rate);
   bool Shuffle() const;
   void SetShuffle(bool enable);
+  QString ShuffleValue() const;
+  void SetShuffleValue(const QString& value);
   QVariantMap Metadata() const;
   double Rating() const;
   void SetRating(double rating);
@@ -179,11 +183,19 @@ class Mpris2 : public QObject {
   void OpenUri(const QString &uri);
 
   Track_Ids Tracks() const;
+  Track_Ids LastPlayedTracks() const;
+  TrackMetadata LastPlayedTracksString() const;
+  Track_Ids FilteredTracks(const QString& filter) const;
+  TrackMetadata FilteredTracksString(const QString& filter) const;
   bool CanEditTracks() const;
 
   TrackMetadata GetTracksMetadata(const Track_Ids &tracks) const;
+  TrackMetadata GetTracksMetadataString(const QString& trackList) const;
   void AddTrack(const QString &uri, const QDBusObjectPath &afterTrack, bool setAsCurrent);
   void RemoveTrack(const QDBusObjectPath &trackId);
+  void EnqueueTracks(bool insertFirst, const Track_Ids& tracks);
+  void EnqueueTracksString(bool insertFirst, const QString& trackList);
+  void EnqueueTracksFiltered(bool insertFirst, const QString& filter);
   void GoTo(const QDBusObjectPath &trackId);
 
   quint32 PlaylistCount() const;
