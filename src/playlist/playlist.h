@@ -222,6 +222,7 @@ class Playlist : public QAbstractListModel {
   int next_row(const bool ignore_repeat_track = false, const bool no_grouping_track_count = true);
   int previous_row(const bool ignore_repeat_track = false) const;
   int take_previous_row(const bool ignore_repeat_track = false);
+  const QList<int>& virtual_items() const { return virtual_items_; }
 
   void update_setting(const int grouped_before_queue, const bool remove_duplicates);
 
@@ -276,6 +277,7 @@ class Playlist : public QAbstractListModel {
   int PercentInterestSong() const { return !is_dynamic() && playlist_sequence_ ? playlist_sequence_->percent_interest_song() : 0; }
 
   QUndoStack *undo_stack() const { return undo_stack_; }
+  const PlaylistItemPtrList& played_items() const { return played_items_; }
 
   void BeginRemoveItemsUndoStep(const int count);
   void EndRemoveItemsUndoStep();
@@ -622,6 +624,9 @@ class Playlist : public QAbstractListModel {
 
   bool closed_;
   quint64 save_generation_;
+
+  // The identifier for the playlist items added to the list
+  PlaylistItemPtrList played_items_;
 };
 
 #endif  // PLAYLIST_H
