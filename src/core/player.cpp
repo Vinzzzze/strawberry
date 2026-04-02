@@ -660,7 +660,7 @@ bool Player::HandleStopAfter(const Playlist::AutoScroll autoscroll) {
     }
 
     if (current_row_marked) {
-      playlist_manager_->active()->StopAfter(-1);
+      playlist_manager_->active()->StopAfter(-1, false);
     }
     else {
       playlist_manager_->active()->SetStopAfterPlayingSong(false);
@@ -689,7 +689,12 @@ void Player::TrackEnded() {
 
   if (HandleStopAfter(Playlist::AutoScroll::Maybe)) return;
 
-  NextInternal(EngineBase::TrackChangeType::Auto, Playlist::AutoScroll::Maybe, last_state_ == EngineBase::State::Paused);
+  // As we just call the HandleStopAfter function, we don't want to call it a second time
+  // so I am not calling NextInternal as it call HandleStopAfter a second time
+  pause_time_ = QDateTime();
+  play_offset_nanosec_ = 0;
+
+  NextItem(EngineBase::TrackChangeType::Auto, Playlist::AutoScroll::Maybe, last_state_ == EngineBase::State::Paused);
 
 }
 
@@ -879,7 +884,8 @@ void Player::StopAfterCurrent() {
     return;
   }
 
-  playlist->StopAfter(playlist->current_row());
+  // We selected the stop track, so, we want to take the grouped tracks in account and stop where the grouped parameter will authorise the stop to be done
+  playlist->StopAfter(playlist->current_row(), false);
 
 }
 
