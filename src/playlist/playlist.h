@@ -299,7 +299,7 @@ class Playlist : public QAbstractListModel {
 
   void RemoveDeletedSongs();
 
-  void StopAfter(const int row);
+  void StopAfter(const int row, const bool grouped_tracks);
   void SetStopAfterPlayingSong(const bool stop_after);
   void ReloadItems(const QList<int> &rows);
   void InformOfCurrentSongChange(const bool minor);
@@ -423,7 +423,7 @@ class Playlist : public QAbstractListModel {
   bool has_play_position_item() const { return current_item_index_.isValid() || is_stopped_at_last_played() || !removed_current_item_uuid_.isNull(); }
   int play_position() const;
   Song play_position_metadata() const;
-  int NextVirtualIndex(int i, const bool ignore_repeat_track) const;
+  int NextVirtualIndex(int i, const bool ignore_repeat_track, const bool no_grouping_track_count) const;
   int PreviousVirtualIndex(int i, const bool ignore_repeat_track) const;
   bool FilterContainsVirtualIndex(const int i) const;
 
@@ -588,7 +588,7 @@ class Playlist : public QAbstractListModel {
   bool sort_state_changed_;
 
   // Variables to count the number of times the queue list had been ignored due to grouping values
-  int left_grouped_song_before_queue_;
+  mutable int left_grouped_song_before_queue_;
   int init_grouped_song_before_queue_;
   int next_song_after_queued_;
 
