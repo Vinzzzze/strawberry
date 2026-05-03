@@ -60,6 +60,7 @@ class SmartPlaylistSearch {
   SortType sort_type_;
   SmartPlaylistSearchTerm::Field sort_field_;
   int limit_;
+  bool unlimited_ = false;
 
   QList<int> id_not_in_;
   int first_item_;
